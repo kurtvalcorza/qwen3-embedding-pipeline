@@ -21,8 +21,8 @@ NOTEBOOK = REPO / "tutorials" / "DIMER_Qwen3_Semantic_Search_Reranking_Workshop.
 LOCK = REPO / "tutorials" / "requirements-semantic-search-workshop.lock.txt"
 PINS_IN = REPO / "tutorials" / "requirements-semantic-search-workshop.in"
 SETUP_INDEX = 6
-# The notebook's direct pins. transformers and huggingface-hub moved on 2026-12-11; the rest are the pins the notebook
-# installed into the kernel before 2026-10-03 (blob 99a726dc).
+# The notebook's direct pins. transformers and huggingface-hub moved on 2026-12-11; the rest are the pins the
+# notebook installed into the kernel before 2026-10-03 (blob 99a726dc).
 DIRECT_PINS = {
     "torch": "2.14.0",
     "torchvision": "0.29.0",
