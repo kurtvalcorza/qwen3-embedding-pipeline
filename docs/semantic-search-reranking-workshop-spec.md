@@ -283,8 +283,8 @@ The notebook SHOULD inherit the common tested runtime pins used by both live pip
 torch==2.14.0
 torchvision==0.29.0
 torchaudio==2.11.0
-transformers==4.57.6
-huggingface-hub==0.36.2
+transformers==5.20.2
+huggingface-hub==1.32.0
 safetensors==0.8.0
 numpy==2.5.3
 ```
