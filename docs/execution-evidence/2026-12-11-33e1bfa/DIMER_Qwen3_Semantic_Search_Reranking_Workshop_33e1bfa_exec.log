@@ -1,0 +1,206 @@
+[colab] Parsing notebook '<local-run-dir>/DIMER_Qwen3_Semantic_Search_Reranking_Workshop_33e1bfa_colab-cli-t4.ipynb'...
+[colab] Executing cell 1/19 - dimer-search-workshop-04...
+{'USE_BYOD': False, 'SAMPLE_SEED': 42, 'RERANK_K': 6, 'RUN_K_SWEEP': False, 'OUTPUT_DIR': 'outputs/qwen3_semantic_search'}
+[colab] Executing cell 2/19 - Infrastructure: build the locked isolated environment and route the remaining cells to it...
+{'isolated_environment': '/content/dimer_isolated_env', 'isolated_python': '3.12.12', 'kernel_python': '3.13.18', 'locked_packages': 60, 'setup_seconds': 79}
+Every later code cell now runs in /content/dimer_isolated_env/bin/python (pid 9045).
+{'python': '3.12.12', 'torch': '2.14.0+cu130', 'transformers': '5.20.2', 'huggingface_hub': '1.32.0', 'numpy': '2.1.3', 'numpy_source': 'pinned install in the interpreter named by environment', 'environment': '/content/dimer_isolated_env', 'device': 'cuda:0', 'dtype': 'torch.bfloat16', 'cuda_available': True}
+[colab] Executing cell 3/19 - dimer-search-workshop-08...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Embedding snapshot: {'model_id': 'Qwen/Qwen3-Embedding-0.6B', 'revision': '97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3', 'files': 11, 'bytes': 1207487471, 'fetched': ['1_Pooling/config.json', 'README.md', 'config.json', 'config_sentence_transformers.json', 'generation_config.json', 'merges.txt', 'model.safetensors', 'modules.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json']}
+Reranker snapshot: {'model_id': 'Qwen/Qwen3-Reranker-0.6B', 'revision': 'e61197ed45024b0ed8a2d74b80b4d909f1255473', 'files': 13, 'bytes': 1207486774, 'fetched': ['1_LogitScore/config.json', 'README.md', 'chat_template.jinja', 'config.json', 'config_sentence_transformers.json', 'generation_config.json', 'merges.txt', 'model.safetensors', 'modules.json', 'sentence_bert_config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json']}
+[colab] Executing cell 4/19 - dimer-search-workshop-10...
+{'corpus': 'Banking77', 'release': 'PolyAI-LDN/task-specific-datasets @ 57ec275d8078af65b7731c2a98be812d844a6d6b', 'license': 'CC BY 4.0 (Casanueva et al. 2020; PolyAI-LDN/task-specific-datasets)', 'train_rows': 10003, 'test_rows': 3080, 'intents': 77}
+[colab] Executing cell 5/19 - dimer-search-workshop-12...
+{'documents': 77, 'queries': 154, 'queries_per_intent': 2, 'digest': '35e065e5503a91d2ee4b411414263e4a204331ceebb43ab741a2587d75578e26'}
+Example documents: [{'doc_id': 'intent_000', 'text': 'Refund not showing up', 'intent': 'Refund_not_showing_up'}, {'doc_id': 'intent_001', 'text': 'activate my card', 'intent': 'activate_my_card'}, {'doc_id': 'intent_002', 'text': 'age limit', 'intent': 'age_limit'}, {'doc_id': 'intent_003', 'text': 'apple pay or google pay', 'intent': 'apple_pay_or_google_pay'}, {'doc_id': 'intent_004', 'text': 'atm support', 'intent': 'atm_support'}]
+Example query: {'query_id': 'test-02331', 'query': 'I would like to transfer some money from my other bank account into this one.', 'gold_doc_id': 'intent_065', 'intent': 'transfer_into_account'}
+Query-text audit (not enforced): {'queries': 154, 'distinct_normalised_texts': 154, 'repeated_texts': 0, 'conflicting_label_texts': 0}
+[colab] Executing cell 6/19 - dimer-search-workshop-14...
+Random floor: {'n_documents': 77, 'mrr': 0.06399351348411561, 'recall@1': 0.012987012987012988, 'recall@3': 0.03896103896103896, 'recall@6': 0.07792207792207792, 'recall@10': 0.12987012987012986}
+Lexical baseline: {'n_queries': 154, 'n_documents': 77, 'mrr': 0.4845958399149653, 'median_rank': 3.0, 'recall@1': 0.35064935064935066, 'recall@3': 0.5454545454545454, 'recall@6': 0.6883116883116883, 'recall@10': 0.7727272727272727, 'tie_policy': 'displayed ranking (exact ties keep document order)'}
+Lexical, ties counted against gold (diagnostic): {'n_queries': 154, 'n_documents': 77, 'mrr': 0.4394609528490353, 'median_rank': 4.0, 'recall@1': 0.3116883116883117, 'recall@3': 0.487012987012987, 'recall@6': 0.6493506493506493, 'recall@10': 0.7402597402597403, 'tie_policy': 'diagnostic: every tied document ranked above gold'}
+Lexical tie diagnostic: {'queries_with_gold_score_tied': 93, 'fraction': 0.6038961038961039}
+[colab] Executing cell 7/19 - dimer-search-workshop-16...
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7978.22it/s]
+{'n_documents': 77, 'embedding_dim': 1024, 'index_build_seconds': 3.966, 'device': 'cuda:0', 'dtype': 'torch.bfloat16', 'norm_range': [0.9999998807907104, 1.0000001192092896]}
+[colab] Executing cell 8/19 - dimer-search-workshop-18...
+Retriever metrics: {'n_queries': 154, 'n_documents': 77, 'mrr': 0.731011930735903, 'median_rank': 1.0, 'recall@1': 0.6103896103896104, 'recall@3': 0.8116883116883117, 'recall@6': 0.9155844155844156, 'recall@10': 0.9545454545454546}
+{'query_embedding_seconds': 3.55, 'retrieval_matrix_seconds': 0.008644, 'mean_query_embedding_seconds': 0.023051}
+[colab] Executing cell 9/19 - dimer-search-workshop-20...
+{'rerank_k': 6, 'shortlist_coverage@k': 0.9155844155844156, 'covered_queries': 141, 'unrecoverable_queries': 13}
+[colab] Executing cell 10/19 - dimer-search-workshop-22...
+Query: I would like to transfer some money from my other bank account into this one.
+Gold:  intent_065  "transfer into account"
+Embedding shortlist (rank, document, cosine, candidate phrase):
+   1. intent_065   score=0.7424  "transfer into account"  <-- GOLD
+   2. intent_009   score=0.6794  "cancel transfer"
+   3. intent_006   score=0.6489  "balance not updated after bank transfer"
+   4. intent_056   score=0.6211  "top up by bank transfer charge"
+   5. intent_049   score=0.6148  "pending transfer"
+   6. intent_058   score=0.6059  "top up by cash or cheque"
+[colab] Executing cell 11/19 - dimer-search-workshop-24...
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4770.19it/s]
+{'model_id': 'Qwen/Qwen3-Reranker-0.6B', 'revision': 'e61197ed45024b0ed8a2d74b80b4d909f1255473', 'device': 'cuda:0', 'score_kind': 'relevance score, not a calibrated probability'}
+[colab] Executing cell 12/19 - dimer-search-workshop-26...
+{'pairs_scored': 924, 'rerank_seconds': 36.194, 'mean_seconds_per_pair': 0.039171}
+[colab] Executing cell 13/19 - dimer-search-workshop-28...
+Pipeline metrics: {'n_queries': 154, 'rerank_k': 6, 'shortlist_coverage@k': 0.9155844155844156, 'recall@1': 0.6233766233766234, 'recall@3': 0.8506493506493507, 'recall@6': 0.9155844155844156, 'mrr': 0.7378787878787879}
+Conditional reranker metrics: {'n_queries': 141, 'n_documents': 6, 'mrr': 0.8059101654846336, 'median_rank': 1.0, 'recall@1': 0.6808510638297872, 'recall@3': 0.9290780141843972, 'recall@6': 1.0}
+Reranking effects: {'helped': 29, 'hurt': 24, 'unchanged': 88, 'unrecoverable': 13}
+Reranking effect percentages: {'helped': 0.18831168831168832, 'hurt': 0.15584415584415584, 'unchanged': 0.5714285714285714, 'unrecoverable': 0.08441558441558442}
+[colab] Executing cell 14/19 - dimer-search-workshop-30...
+System                             Pool       R@1       R@3       R@6      MRR
+------------------------------------------------------------------------------
+Random ranking (expected)            77     1.30%     3.90%     7.79%   0.0640
+Lexical Jaccard                      77    35.06%    54.55%    68.83%   0.4846
+  diagnostic: ties against gold      77    31.17%    48.70%    64.94%   0.4395
+Qwen3 Embedding                      77    61.04%    81.17%    91.56%   0.7310
+Embedding top-6 only                  6    61.04%    81.17%    91.56%   0.7241
+Embedding → Reranker top-6            6    62.34%    85.06%    91.56%   0.7379
+
+Lexical ties: the gold score is tied with another document for 93 of 154 queries. The main row scores the displayed ranking (ties keep document order); the diagnostic row ranks every tied document above gold.
+MRR column: MRR over 77 for the pool-77 rows; MRR@6 (zero outside the returned top-6) for the pool-6 rows.
+
+Paired view: the same 154 queries, embedding-only vs embedding + reranker (whole pipelines)
+  Top-1 correctness: two-stage right & embedding wrong = 17; embedding right & two-stage wrong = 15; both right = 79; both wrong = 43
+    difference +1.3 percentage points; exact sign test on the 32 discordant queries: p = 0.86
+  Rank direction on covered queries (diagnostic): helped 29, hurt 24, unchanged 88; 13 unrecoverable excluded; sign test p = 0.58
+  MRR@6: two-stage 0.7379 vs embedding top-6 only 0.7241 (difference +0.0137; descriptive, not tested)
+  Illustrative tests: they assume independent query outcomes, and two messages per intent may behave alike. A large top-1 p means the top-1 comparison did not provide sufficient evidence of a difference under this test.
+[colab] Executing cell 15/19 - dimer-search-workshop-32...
+
+==========================================================================================
+CASE: HELPED
+Query: I tried to top up using my card, but now the money just disappeared!
+Gold:  intent_062  "topping up by card"
+
+First-stage shortlist:
+   1. intent_059   cos=0.7145  "top up failed"
+   2. intent_061   cos=0.6935  "top up reverted"
+   3. intent_062   cos=0.6875  "topping up by card"  <-- GOLD
+   4. intent_048   cos=0.6840  "pending top up"
+   5. intent_006   cos=0.6834  "balance not updated after bank transfer"
+   6. intent_019   cos=0.6747  "card swallowed"
+
+Reranked shortlist:
+   1. intent_059   rerank=0.8872 (retrieval rank 1)  "top up failed"
+   2. intent_062   rerank=0.7982 (retrieval rank 3)  "topping up by card"  <-- GOLD
+   3. intent_019   rerank=0.7663 (retrieval rank 6)  "card swallowed"
+   4. intent_048   rerank=0.2121 (retrieval rank 4)  "pending top up"
+   5. intent_006   rerank=0.1192 (retrieval rank 5)  "balance not updated after bank transfer"
+   6. intent_061   rerank=0.1067 (retrieval rank 2)  "top up reverted"
+
+Gold rank: 3 → 2
+
+==========================================================================================
+CASE: HURT
+Query: I was supposed to get a purchase refunded but I don't see the money in my account
+Gold:  intent_000  "Refund not showing up"
+
+First-stage shortlist:
+   1. intent_000   cos=0.7530  "Refund not showing up"  <-- GOLD
+   2. intent_052   cos=0.6937  "request refund"
+   3. intent_047   cos=0.6282  "pending cash withdrawal"
+   4. intent_027   cos=0.6257  "declined cash withdrawal"
+   5. intent_053   cos=0.6222  "reverted card payment?"
+   6. intent_075   cos=0.6014  "wrong amount of cash received"
+
+Reranked shortlist:
+   1. intent_052   rerank=0.8808 (retrieval rank 2)  "request refund"
+   2. intent_000   rerank=0.5927 (retrieval rank 1)  "Refund not showing up"  <-- GOLD
+   3. intent_053   rerank=0.0396 (retrieval rank 5)  "reverted card payment?"
+   4. intent_047   rerank=0.0216 (retrieval rank 3)  "pending cash withdrawal"
+   5. intent_075   rerank=0.0081 (retrieval rank 6)  "wrong amount of cash received"
+   6. intent_027   rerank=0.0041 (retrieval rank 4)  "declined cash withdrawal"
+
+Gold rank: 1 → 2
+
+==========================================================================================
+CASE: UNCHANGED
+Query: I would like to transfer some money from my other bank account into this one.
+Gold:  intent_065  "transfer into account"
+
+First-stage shortlist:
+   1. intent_065   cos=0.7424  "transfer into account"  <-- GOLD
+   2. intent_009   cos=0.6794  "cancel transfer"
+   3. intent_006   cos=0.6489  "balance not updated after bank transfer"
+   4. intent_056   cos=0.6211  "top up by bank transfer charge"
+   5. intent_049   cos=0.6148  "pending transfer"
+   6. intent_058   cos=0.6059  "top up by cash or cheque"
+
+Reranked shortlist:
+   1. intent_065   rerank=0.4073 (retrieval rank 1)  "transfer into account"  <-- GOLD
+   2. intent_049   rerank=0.0293 (retrieval rank 5)  "pending transfer"
+   3. intent_006   rerank=0.0081 (retrieval rank 3)  "balance not updated after bank transfer"
+   4. intent_056   rerank=0.0025 (retrieval rank 4)  "top up by bank transfer charge"
+   5. intent_009   rerank=0.0007 (retrieval rank 2)  "cancel transfer"
+   6. intent_058   rerank=0.0002 (retrieval rank 6)  "top up by cash or cheque"
+
+Gold rank: 1 → 1
+
+==========================================================================================
+CASE: UNRECOVERABLE
+Query: I will need to exchange currencies frequently, will I be able to get a discount?
+Gold:  intent_032  "exchange charge"
+
+First-stage shortlist:
+   1. intent_033   cos=0.6923  "exchange rate"
+   2. intent_037   cos=0.6732  "fiat currency support"
+   3. intent_076   cos=0.6393  "wrong exchange rate for cash withdrawal"
+   4. intent_034   cos=0.6355  "exchange via app"
+   5. intent_018   cos=0.6241  "card payment wrong exchange rate"
+   6. intent_054   cos=0.5922  "supported cards and currencies"
+
+Reranked shortlist:
+  Gold document was not supplied to the reranker (first-stage rank 30 of 77, outside top-6).
+   1. intent_018   rerank=0.2568 (retrieval rank 5)  "card payment wrong exchange rate"
+   2. intent_054   rerank=0.0474 (retrieval rank 6)  "supported cards and currencies"
+   3. intent_033   rerank=0.0351 (retrieval rank 1)  "exchange rate"
+   4. intent_037   rerank=0.0276 (retrieval rank 2)  "fiat currency support"
+   5. intent_076   rerank=0.0117 (retrieval rank 3)  "wrong exchange rate for cash withdrawal"
+   6. intent_034   rerank=0.0110 (retrieval rank 4)  "exchange via app"
+[colab] Executing cell 16/19 - dimer-search-workshop-34...
+K sweep disabled on the canonical Run all path.
+[colab] Executing cell 17/19 - dimer-search-workshop-36...
+Wrote:
+  outputs/qwen3_semantic_search/document_embeddings.npz
+  outputs/qwen3_semantic_search/documents_lookup.csv
+  outputs/qwen3_semantic_search/metrics.json
+  outputs/qwen3_semantic_search/provenance.json
+  outputs/qwen3_semantic_search/queries_lookup.csv
+  outputs/qwen3_semantic_search/reranked_results.csv
+  outputs/qwen3_semantic_search/retrieval_results.csv
+[colab] Executing cell 18/19 - dimer-search-workshop-38...
+BYOD disabled on the canonical Run all path.
+[colab] Executing cell 19/19 - dimer-search-workshop-41...
+DIMER Qwen3 Semantic Search + Reranking Notebook
+-------------------------------------------------------
+Queries evaluated: 154
+Documents indexed: 77
+Rerank depth: 6 (the canonical run's configuration)
+
+Lexical (Jaccard) recall@1:    0.3506
+  (ties against gold, diag.):  0.3117
+Embedding recall@1:            0.6104
+Embedding recall@6:            0.9156
+Shortlist coverage@6:          0.9156
+Two-stage recall@1:            0.6234
+Embedding MRR over 77:         0.7310
+Embedding MRR@6 (top-6 only): 0.7241
+Two-stage MRR@6:               0.7379
+Paired top-1 changes:          +17 / -15 (+1.3 pp; illustrative sign test p = 0.86)
+
+Reranking effects:
+  helped       :  29 (18.8%)
+  hurt         :  24 (15.6%)
+  unchanged    :  88 (57.1%)
+  unrecoverable:  13 (8.4%)
+
+Outputs: outputs/qwen3_semantic_search/
+Required output files: 7
+[colab] Saving notebook with outputs to '<local-run-dir>/DIMER_Qwen3_Semantic_Search_Reranking_Workshop_33e1bfa_colab-cli-t4_output.ipynb'...

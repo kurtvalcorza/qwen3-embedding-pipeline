@@ -21,13 +21,14 @@ NOTEBOOK = REPO / "tutorials" / "DIMER_Qwen3_Semantic_Search_Reranking_Workshop.
 LOCK = REPO / "tutorials" / "requirements-semantic-search-workshop.lock.txt"
 PINS_IN = REPO / "tutorials" / "requirements-semantic-search-workshop.in"
 SETUP_INDEX = 6
-# The pins the notebook installed into the kernel before 2026-10-03 (blob 99a726dc); the move changes none.
-PREVIOUS_PINS = {
+# The notebook's direct pins. transformers and huggingface-hub moved on 2026-12-11; the rest are the pins the
+# notebook installed into the kernel before 2026-10-03 (blob 99a726dc).
+DIRECT_PINS = {
     "torch": "2.14.0",
     "torchvision": "0.29.0",
     "torchaudio": "2.11.0",
-    "transformers": "4.57.6",
-    "huggingface-hub": "0.36.2",
+    "transformers": "5.20.2",
+    "huggingface-hub": "1.32.0",
     "safetensors": "0.8.0",
     "numpy": "2.1.3",
 }
@@ -85,17 +86,17 @@ def test_setup_cell_is_a_kernel_cell_that_imports_only_stdlib_and_ipython():
     assert top <= allowed, top
 
 
-def test_pins_are_unchanged_and_the_lock_is_hash_locked():
+def test_pins_are_exact_and_the_lock_is_hash_locked():
     pins = runtime.pins()
-    assert dict(p.split("==", 1) for p in pins) == PREVIOUS_PINS
+    assert dict(p.split("==", 1) for p in pins) == DIRECT_PINS
     assert ast.literal_eval(assigned(setup_tree(), "PINS")) == pins
     lock = LOCK.read_text(encoding="utf-8")
     locked = runtime.lock_packages(lock)
-    for name, version in PREVIOUS_PINS.items():
+    for name, version in DIRECT_PINS.items():
         assert locked[name] == version
     entries = re.split(r"\n(?=[A-Za-z0-9])", lock)
     requirements = [e for e in entries if "==" in e.split("\n", 1)[0]]
-    assert len(requirements) == len(locked) >= len(PREVIOUS_PINS)
+    assert len(requirements) == len(locked) >= len(DIRECT_PINS)
     assert all("--hash=sha256:" in e for e in requirements)
     assert "\r" not in lock and "'''" not in lock
     assert "--only-binary :all:" in lock.splitlines()[1] and "--generate-hashes" in lock.splitlines()[1]
